@@ -278,6 +278,8 @@ Conflicting configuration is deprecated, and will stop the op-node from starting
 	if err := dec.Decode(&rollupConfig); err != nil {
 		return nil, fmt.Errorf("failed to decode rollup config: %w", err)
 	}
+	// Cdk-Erigon hardcoded fork configurations for file-loaded configs
+	rollup.ApplyCdkErigonHardcodedForks(&rollupConfig)
 	return &rollupConfig, nil
 }
 

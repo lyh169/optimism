@@ -87,6 +87,9 @@ func LoadOPStackRollupConfig(chainID uint64) (*Config, error) {
 	}
 	applyHardforks(cfg, chConfig.Hardforks)
 
+	// Cdk-Erigon hardcoded fork configurations after applying superchain-registry configs
+	cfg = ApplyCdkErigonHardcodedForks(cfg)
+
 	cfg.ProtocolVersionsAddress = superConfig.ProtocolVersionsAddr
 	return cfg, nil
 }
