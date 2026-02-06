@@ -22,10 +22,11 @@ func DefaultGasPriceEstimatorFn(ctx context.Context, backend ETHBackend) (*big.I
 		return nil, nil, nil, errors.New("txmgr does not support pre-london blocks that do not have a base fee")
 	}
 
-	blobFee, err := backend.BlobBaseFee(ctx)
-	if err != nil {
-		return nil, nil, nil, err
-	}
+	//blobFee, err := backend.BlobBaseFee(ctx)
+	//if err != nil {
+	//	return nil, nil, nil, err
+	//}
+	blobFee := big.NewInt(0)
 
 	return tip, head.BaseFee, blobFee, nil
 }
